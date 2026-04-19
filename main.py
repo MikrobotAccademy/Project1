@@ -26,7 +26,7 @@ def find_largest(numbers):
 def count_even(numbers):
     count = 0
     for n in numbers:
-        if n % 2 == 0:   # ❌ n is string
+        if n % 2 == 0:   # ❌ crashes if n is a string
             count += 1
     return count
 
