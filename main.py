@@ -16,7 +16,7 @@ def calculate_average(numbers):
 
 
 def find_largest(numbers):
-    largest = 0   # ❌ fails if all numbers are negative
+    largest = numbers[0]   # works for positive and negative numbers
     for n in numbers:
         if n > largest:
             largest = n
