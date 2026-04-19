@@ -9,7 +9,9 @@ def get_numbers():
 def calculate_average(numbers):
     total = 0
     for n in numbers:
-        total += n   # ❌ cannot add string to int
+        total += int(n)   # ensure conversion to int
+    if len(numbers) == 0:
+        return 0  # avoid division by zero
     return total / len(numbers)
 
 
