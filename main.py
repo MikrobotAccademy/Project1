@@ -2,8 +2,8 @@
 
 def get_numbers():
     numbers = input("Enter numbers separated by commas: ")
-    numbers_list = numbers.split(",")
-    return numbers_list  # ❌ still strings
+    numbers_list = [int(n.strip()) for n in numbers.split(",")] # convert to integers
+    return numbers_list 
 
 
 def calculate_average(numbers):
