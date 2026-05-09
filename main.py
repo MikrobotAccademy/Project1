@@ -2,19 +2,21 @@
 
 def get_numbers():
     numbers = input("Enter numbers separated by commas: ")
-    numbers_list = numbers.split(",")
-    return numbers_list  # ❌ still strings
+    numbers_list = [int(n.strip()) for n in numbers.split(",")] # convert to integers
+    return numbers_list 
 
 
 def calculate_average(numbers):
     total = 0
     for n in numbers:
-        total += n   # ❌ cannot add string to int
+        total += int(n)   # ensure conversion to int
+    if len(numbers) == 0:
+        return 0  # avoid division by zero
     return total / len(numbers)
 
 
 def find_largest(numbers):
-    largest = 0   # ❌ fails if all numbers are negative
+    largest = numbers[0]   # works for positive and negative numbers
     for n in numbers:
         if n > largest:
             largest = n
@@ -24,7 +26,7 @@ def find_largest(numbers):
 def count_even(numbers):
     count = 0
     for n in numbers:
-        if n % 2 == 0:   # ❌ n is string
+        if n % 2 == 0:   # ❌ crashes if n is a string
             count += 1
     return count
 
